@@ -1,5 +1,4 @@
 import type { Project as ProjectContent } from '../content'
-import { ClaimDiagram } from './ClaimDiagram'
 
 /** Three-per-em space after the "Built with" label, as in the artboards. */
 const LABEL_SPACE = String.fromCodePoint(0x2004)
@@ -11,8 +10,8 @@ interface ProjectProps {
 }
 
 /**
- * One project: meta, title, description, an optional diagram, the problem
- * write-ups (2×2 on desktop, stacked on mobile) and the "Built with" line.
+ * One project: meta, title, description, the problem write-ups (a single
+ * column, each opened by a hairline) and the "Built with" line.
  */
 export function Project({ project, builtWithLabel, className = '' }: ProjectProps) {
   const titleId = `project-${project.id}`
@@ -32,9 +31,7 @@ export function Project({ project, builtWithLabel, className = '' }: ProjectProp
         <p className="mt-1 max-w-[34em] text-description lg:mt-2">{project.description}</p>
       </div>
 
-      {project.diagram && <ClaimDiagram content={project.diagram} />}
-
-      <div className="grid gap-y-7 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-10">
+      <div className="flex flex-col gap-8 lg:gap-10">
         {project.problems.map((problem) => (
           <div key={problem.title} className="flex flex-col gap-2.5 border-t border-rule pt-4.5">
             <h4 className="font-serif text-problem italic">{problem.title}</h4>
