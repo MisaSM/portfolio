@@ -25,7 +25,7 @@ export function SiteHeader({ content }: SiteHeaderProps) {
         aria-label={content.navLabel}
         className="col-span-2 row-start-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:justify-self-end"
       >
-        <ul className="flex gap-6.5 text-nav tracking-[0.01em] lg:gap-11">
+        <ul className="flex flex-wrap gap-x-5 text-nav tracking-[0.01em] lg:gap-x-11">
           {content.nav.map((item) => (
             <li key={item.target}>
               <a

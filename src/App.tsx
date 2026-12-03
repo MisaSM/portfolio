@@ -1,9 +1,10 @@
 import { SiteHeader } from './components/SiteHeader'
 import { content } from './content'
 import { Contact } from './sections/Contact'
+import { Experience } from './sections/Experience'
 import { Hero } from './sections/Hero'
+import { Portfolio } from './sections/Portfolio'
 import { Stack } from './sections/Stack'
-import { Work } from './sections/Work'
 
 export function App() {
   return (
@@ -19,8 +20,9 @@ export function App() {
         <SiteHeader content={content.header} />
         <main id="main">
           <Hero person={content.person} content={content.hero} />
-          <Work content={content.work} />
           <Stack content={content.stack} />
+          <Experience content={content.experience} />
+          <Portfolio content={content.portfolio} />
           <Contact email={content.person.email} content={content.contact} />
         </main>
         {/* The full name connects the site to the résumé (DESIGN.md, "Name"). */}

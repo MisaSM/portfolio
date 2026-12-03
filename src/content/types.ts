@@ -4,7 +4,7 @@
  */
 
 /** In-page anchors. Sections use these as their element ids. */
-export type SectionId = 'work' | 'stack' | 'contact'
+export type SectionId = 'stack' | 'experience' | 'portfolio' | 'contact'
 
 export interface Link {
   label: string
@@ -54,19 +54,6 @@ export interface Problem {
   body: string
 }
 
-export interface ClaimDiagramContent {
-  drivers: [string, string]
-  functionTitle: string
-  steps: [string, string, string]
-  outcomes: {
-    won: string
-    lost: string
-  }
-  /** Accessible description of the diagram as a whole. */
-  description: string
-  caption: string
-}
-
 export interface Project {
   /** Stable slug for element ids (e.g. aria-labelledby targets). */
   id: string
@@ -75,27 +62,34 @@ export interface Project {
   team: string
   title: string
   description: string
-  diagram?: ClaimDiagramContent
   problems: Problem[]
   builtWith: string[]
 }
 
-export interface EarlierRole {
-  period: string
-  organization: string
-  role: string
-  details: string[]
-}
-
-export interface WorkContent {
+export interface PortfolioContent {
   heading: string
   /** Label before each project's stack list. */
   builtWithLabel: string
   projects: Project[]
-  earlier: {
-    heading: string
-    roles: EarlierRole[]
-  }
+}
+
+/** One point under a role. The optional lead is set in medium weight above it. */
+export interface RoleDetail {
+  lead?: string
+  text: string
+}
+
+export interface Role {
+  period: string
+  organization: string
+  role: string
+  details: RoleDetail[]
+}
+
+export interface ExperienceContent {
+  heading: string
+  /** Newest first. */
+  roles: Role[]
 }
 
 export interface StackGroup {
@@ -138,7 +132,8 @@ export interface SiteContent {
   person: Person
   header: HeaderContent
   hero: HeroContent
-  work: WorkContent
   stack: StackContent
+  experience: ExperienceContent
+  portfolio: PortfolioContent
   contact: ContactContent
 }

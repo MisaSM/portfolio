@@ -22,8 +22,9 @@ export const en: SiteContent = {
     homeLabel: 'Misa, home',
     navLabel: 'Primary',
     nav: [
-      { label: 'Work', target: 'work' },
       { label: 'Stack', target: 'stack' },
+      { label: 'Experience', target: 'experience' },
+      { label: 'Portfolio', target: 'portfolio' },
       { label: 'Contact', target: 'contact' },
     ],
     resume: { label: 'Résumé', href: resumeHref },
@@ -44,115 +45,6 @@ export const en: SiteContent = {
       },
       { term: 'Languages', detail: 'Spanish (native), English (C1)' },
     ],
-  },
-
-  work: {
-    heading: 'Selected work',
-    builtWithLabel: 'Built with',
-    projects: [
-      {
-        id: 'porchat-go',
-        period: 'April – July 2026',
-        team: 'Sole developer',
-        title: 'PorChat Go',
-        description:
-          'A delivery platform of five applications (driver, group leader, publisher, admin and public link ingestion) on a 16-table PostgreSQL schema with a full row-level security policy set.',
-        diagram: {
-          drivers: ['Driver A', 'Driver B'],
-          functionTitle: 'Claim edge function',
-          steps: ['Authorization check', 'Eligibility check', 'Atomic conditional UPDATE'],
-          outcomes: { won: 'Claimed', lost: 'HTTP 409 Conflict' },
-          description:
-            'Two drivers send claims for the same shipment to the claim edge function, which runs an authorization check, an eligibility check and an atomic conditional update. One request is claimed; the other receives HTTP 409 Conflict.',
-          caption:
-            'Two drivers claim the same shipment at the same moment. A single conditional UPDATE decides the winner; the other request is refused.',
-        },
-        problems: [
-          {
-            title: 'Exactly one driver wins',
-            body: 'Claims run through a Deno edge function: authorization and eligibility checks in sequence, then one atomic conditional UPDATE. Every conflicting request gets an HTTP 409, and a dedicated integration test holds that line.',
-          },
-          {
-            title: 'Prices the client can’t touch',
-            body: 'Shipping cost is calculated inside PostgreSQL, closing a hole where the price could be tampered with client-side. SECURITY DEFINER triggers keep delivery counts and ratings consistent on every write path.',
-          },
-          {
-            title: 'Notifications that route themselves',
-            body: 'A Firebase Cloud Messaging v1 pipeline written in Deno, authenticated with WebCrypto and sending data-only payloads, so the service worker decides where each tap goes.',
-          },
-          {
-            title: 'Five apps, one pipeline',
-            body: 'Shared component and type packages across pnpm workspaces. GitHub Actions gates every change on typecheck, lint and build, then deploys five Cloudflare Pages apps and every edge function automatically.',
-          },
-        ],
-        builtWith: [
-          'PostgreSQL',
-          'Supabase Edge Functions (Deno)',
-          'Firebase Cloud Messaging',
-          'pnpm workspaces',
-          'GitHub Actions',
-          'Cloudflare Pages',
-        ],
-      },
-      {
-        id: 'porchat',
-        period: 'November 2025 – present',
-        team: 'Team of six',
-        title: 'PorChat',
-        description:
-          'A four-application monorepo: React/Vite store and admin apps, an Expo React Native client and a landing site, shipped through two-reviewer pull requests, CI lint and type-check gates and a stage-to-production pipeline.',
-        problems: [
-          {
-            title: 'Channels that unsubscribed themselves',
-            body: 'A silent Supabase Realtime failure: duplicate postgres_changes subscriptions were making channels drop themselves. Ad-hoc subscriptions were replaced with a ref-counted channel registry.',
-          },
-          {
-            title: 'Writes that came back from the past',
-            body: 'Odd save behavior turned out to be React Query pausing offline mutations instead of failing them. Reconfiguring the mutation network mode stopped stale writes from replaying minutes later.',
-          },
-          {
-            title: 'An installable, offline-aware store',
-            body: 'Led the store app’s PWA conversion with Workbox: offline handling, platform-specific install flows, update checks and a documented service-worker recovery procedure.',
-          },
-          {
-            title: 'Closing a data leak',
-            body: 'Found a row-level security gap exposing impersonation audit data to authenticated clients, and reworked session detection to prevent cross-account leakage.',
-          },
-        ],
-        builtWith: [
-          'React',
-          'Vite',
-          'Expo (React Native)',
-          'Supabase Realtime',
-          'TanStack Query',
-          'Workbox',
-        ],
-      },
-    ],
-    earlier: {
-      heading: 'Earlier work',
-      roles: [
-        {
-          period: 'Jan – May 2025',
-          organization: 'Pinnacle Aerospace / Sonora Software',
-          role: 'Full-Stack Developer Intern',
-          details: [
-            'Angular and C#/.NET features for internal HR tooling, including role-based scheduling for in-office and remote work.',
-            'XML/JSON parsing utilities and REST API cleanup, in a Scrum team alongside QA, DevOps and tech leads.',
-          ],
-        },
-        {
-          period: 'Mar – Oct 2024',
-          organization: 'Government of Sonora',
-          role: 'Frontend Developer, Subsecretaría de Gobierno Digital',
-          details: [
-            'A biometric authentication app in C#/.NET with the DigitalPersona SDK, replacing manual identity checks for parents.',
-            'An Angular attendance system for CENDIS, a special-needs education facility, replacing a paper-based process.',
-            'University website content and structure reworked to meet government web standards.',
-          ],
-        },
-      ],
-    },
   },
 
   stack: {
@@ -183,6 +75,121 @@ export const en: SiteContent = {
         title: 'Tooling and practice',
         items:
           'Git, GitHub Actions, Cloudflare Pages, Docker, Linux, pnpm workspaces, Supabase CLI. Agile, Scrum, pull-request review, monorepo architecture.',
+      },
+    ],
+  },
+
+  experience: {
+    heading: 'Experience',
+    roles: [
+      {
+        period: 'Nov 2025 – present',
+        organization: 'Hiakode / PorChat',
+        role: 'Full-Stack Developer',
+        details: [
+          {
+            lead: 'PorChat Go · Apr – Jul 2026',
+            text: 'Built a five-app delivery platform as the sole developer: driver, group leader, publisher, admin and public link capture. React, TypeScript and Supabase, with push notifications and automatic deploys.',
+          },
+          {
+            lead: 'PorChat · Nov 2025 – present',
+            text: 'One of six developers on a four-app monorepo, with every change reviewed by two people. Led turning the store into an installable app that works offline, and fixed bugs in live updates, data access and offline saves.',
+          },
+        ],
+      },
+      {
+        period: 'Jan – May 2025',
+        organization: 'Pinnacle Aerospace / Sonora Software',
+        role: 'Full-Stack Developer Intern',
+        details: [
+          {
+            text: 'Built features for internal HR tools, including scheduling for in-office and remote staff. Angular and C#/.NET.',
+          },
+          {
+            text: 'Wrote XML/JSON parsing utilities and cleaned up REST APIs, in a Scrum team with QA, DevOps and tech leads.',
+          },
+        ],
+      },
+      {
+        period: 'Mar – Oct 2024',
+        organization: 'Government of Sonora',
+        role: 'Frontend Developer, Subsecretaría de Gobierno Digital',
+        details: [
+          {
+            text: 'Replaced manual identity checks for parents with a biometric sign-in app, built in C#/.NET.',
+          },
+          {
+            text: 'Turned paper attendance at CENDIS, a special-needs education facility, into an Angular web app.',
+          },
+          { text: 'Reworked a university website to meet government web standards.' },
+        ],
+      },
+    ],
+  },
+
+  portfolio: {
+    heading: 'Portfolio',
+    builtWithLabel: 'Built with',
+    projects: [
+      {
+        id: 'porchat-go',
+        period: 'April – July 2026',
+        team: 'Sole developer',
+        title: 'PorChat Go',
+        description:
+          'A delivery platform of five apps: driver, group leader, publisher, admin and public link capture. Each role sees only its own data, enforced in the database with row-level security.',
+        problems: [
+          {
+            title: 'Two drivers, one delivery',
+            body: 'When two drivers grab the same delivery at the same moment, exactly one gets it and the other is told it’s taken. The check and the claim happen in a single database update, so there’s no gap to slip through.',
+          },
+          {
+            title: 'Prices the client can’t touch',
+            body: 'Shipping cost is calculated in the database instead of the browser, so nobody can edit it before placing an order.',
+          },
+          {
+            title: 'Notifications that open the right screen',
+            body: 'Push notifications through Firebase Cloud Messaging, sent from a Supabase edge function. Tapping one takes the driver straight to the delivery it’s about.',
+          },
+        ],
+        builtWith: [
+          'React',
+          'TypeScript',
+          'Supabase (PostgreSQL, Edge Functions)',
+          'Firebase Cloud Messaging',
+          'GitHub Actions',
+          'Cloudflare Pages',
+        ],
+      },
+      {
+        id: 'porchat',
+        period: 'November 2025 – present',
+        team: 'Team of six',
+        title: 'PorChat',
+        description:
+          'Four apps in one repository: store, admin, a mobile client and a landing site. Every change goes through two reviewers and automated checks before it reaches production.',
+        problems: [
+          {
+            title: 'An installable store that works offline',
+            body: 'Led turning the store into an app customers can install, that keeps working offline and checks for updates, with a documented way to recover if an update goes wrong.',
+          },
+          {
+            title: 'Live updates that stopped on their own',
+            body: 'Order updates were silently cutting out because the same live channel was opened twice. A shared registry now opens each channel once and closes it only when nothing is using it.',
+          },
+          {
+            title: 'Closing a data leak',
+            body: 'Found a database access rule that let signed-in users read audit data they shouldn’t see, and fixed how sessions are detected so data can’t leak between accounts.',
+          },
+        ],
+        builtWith: [
+          'React',
+          'Vite',
+          'Expo (React Native)',
+          'Supabase Realtime',
+          'TanStack Query',
+          'Workbox',
+        ],
       },
     ],
   },
